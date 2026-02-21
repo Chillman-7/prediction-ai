@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prudential Claim Prediction System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <div class="logo">P</div>
+                <span>Prudential Claims</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#predict" class="nav-link">Predict Claim</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Claim Prediction System</h1>
+            <p>Fast, accurate, and transparent claim predictions powered by AI</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <section id="predict" class="prediction-section">
+            <h2>Submit Your Claim Information</h2>
+            <p class="subtitle">Fill in the details below to get an instant AI-powered prediction on your claim</p>
+
+            <form id="claimForm" class="claim-form">
+                <!-- Personal Information -->
+                <fieldset class="form-section">
+                    <legend>Personal Information</legend>
+                    
+                    <div class="form-group">
+                        <label for="claimantName">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="claimantName" 
+                            name="claimant_name" 
+                            placeholder="John Doe"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="claimantAge">Age</label>
+                        <input 
+                            type="number" 
+                            id="claimantAge" 
+                            name="claimant_age" 
+                            min="18" 
+                            max="120"
+                            placeholder="35"
+                        >
+                    </div>
+                </fieldset>
+
+                <!-- Policy Information -->
+                <fieldset class="form-section">
+                    <legend>Policy Information</legend>
+                    
+                    <div class="form-group">
+                        <label for="policyNumber">Policy Number</label>
+                        <input 
+                            type="text" 
+                            id="policyNumber" 
+                            name="policy_number" 
+                            placeholder="PRU-123456-789"
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="policyStartDate">Policy Start Date</label>
+                            <input 
+                                type="date" 
+                                id="policyStartDate" 
+                                name="policy_start_date"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="policyEndDate">Policy End Date</label>
+                            <input 
+                                type="date" 
+                                id="policyEndDate" 
+                                name="policy_end_date"
+                            >
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Incident Information -->
+                <fieldset class="form-section">
+                    <legend>Incident Details</legend>
+                    
+                    <div class="form-group">
+                        <label for="incidentDate">Date of Incident</label>
+                        <input 
+                            type="date" 
+                            id="incidentDate" 
+                            name="incident_date"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="claimAmount">Claim Amount (£)</label>
+                        <input 
+                            type="number" 
+                            id="claimAmount" 
+                            name="claim_amount" 
+                            step="0.01"
+                            min="0"
+                            placeholder="5000.00"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="incidentDescription">Description of Incident</label>
+                        <textarea 
+                            id="incidentDescription" 
+                            name="incident_description" 
+                            rows="5"
+                            placeholder="Please provide detailed information about the incident..."
+                            required
+                        ></textarea>
+                    </div>
+                </fieldset>
+
+                <!-- Additional Information -->
+                <fieldset class="form-section">
+                    <legend>Additional Information</legend>
+                    
+                    <div class="form-group full-width">
+                        <label for="additionalInfo">Any Additional Details</label>
+                        <textarea 
+                            id="additionalInfo" 
+                            name="additional_info" 
+                            rows="3"
+                            placeholder="Any other relevant information..."
+                        ></textarea>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn btn-primary">Get Prediction</button>
+            </form>
+
+            <!-- Loading Spinner -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Processing your claim... Please wait</p>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="results-section hidden">
+                <h3>Prediction Results</h3>
+                
+                <div class="result-card" id="predictionCard">
+                    <div class="prediction-status" id="predictionStatus"></div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidenceFill"></div>
+                    </div>
+                    <p class="confidence-text">Confidence: <span id="confidenceValue">0%</span></p>
+                </div>
+
+                <div class="extracted-info">
+                    <h4>Extracted Information</h4>
+                    <div id="extractedData" class="info-grid"></div>
+                </div>
+
+                <div class="rules-applied">
+                    <h4>Rules Applied</h4>
+                    <ul id="rulesList"></ul>
+                </div>
+
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">Submit Another Claim</button>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <h2>About This System</h2>
+            <div class="about-content">
+                <p>The Prudential Claim Prediction System uses advanced AI and machine learning to provide instant, accurate predictions on insurance claims. Our system:</p>
+                <ul>
+                    <li>✓ Analyzes claim data in real-time</li>
+                    <li>✓ Applies Prudential's policy rules automatically</li>
+                    <li>✓ Provides transparent reasoning for each decision</li>
+                    <li>✓ Helps expedite the claims process</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Prudential plc. All rights reserved.</p>
+            <p class="footer-note">This is an AI-powered assistance tool. Final claim decisions are made by our claims team.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+# ==================== PYTHON ====================
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# Python Build
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ==================== ENVIRONMENT ====================
+
+# Environment Variables (IMPORTANT - Contains API Keys!)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ==================== IDE / EDITORS ====================
+
+# VS Code
+.vscode/
+.history/
+
+# PyCharm
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# ==================== OS FILES ====================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ==================== LOGS ====================
+
+# Log files
+*.log
+logs/
+*.log.*
+
+# ==================== TEMPORARY FILES ====================
+
+# Temporary files
+temp_*
+tmp_*
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# ==================== TESTING ====================
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ==================== DATABASE ====================
+
+# SQLite
+*.sqlite
+*.sqlite3
+*.db

@@ -1,0 +1,69 @@
+{
+  "policies": {
+    "PRU-BASIC": {
+      "name": "Prudential Basic Health",
+      "coverage_limit": 50000,
+      "deductible": 1000,
+      "copay_percentage": 30,
+      "covered_conditions": [
+        "consultation",
+        "medication",
+        "diagnostic tests",
+        "hospitalization",
+        "surgery",
+        "emergency",
+        "diabetes",
+        "hypertension",
+        "cardiac",
+        "respiratory",
+        "fever",
+        "infection",
+        "injury",
+        "fracture",
+        "pneumonia",
+        "asthma",
+        "gastritis",
+        "migraine"
+      ],
+      "exclusions": [
+        "cosmetic surgery",
+        "experimental treatments",
+        "alternative medicine",
+        "dental",
+        "vision correction",
+        "weight loss surgery",
+        "fertility treatments"
+      ]
+    },
+    "PRU-PREMIUM": {
+      "name": "Prudential Premium Health",
+      "coverage_limit": 150000,
+      "deductible": 500,
+      "copay_percentage": 20,
+      "covered_conditions": [
+        "consultation",
+        "medication",
+        "diagnostic tests",
+        "hospitalization",
+        "surgery",
+        "emergency",
+        "diabetes",
+        "hypertension",
+        "cardiac",
+        "respiratory",
+        "cancer",
+        "mental health",
+        "maternity",
+        "physiotherapy",
+        "rehabilitation",
+        "chronic conditions",
+        "preventive care",
+        "specialist consultations"
+      ],
+      "exclusions": [
+        "cosmetic surgery",
+        "experimental treatments"
+      ]
+    }
+  }
+}
